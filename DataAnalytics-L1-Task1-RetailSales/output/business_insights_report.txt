@@ -1,0 +1,24 @@
+RETAIL SALES BUSINESS INSIGHTS
+
+                     Metric       Value
+         Total Transactions        1000
+              Total Revenue      456000
+ Average Transaction Amount       456.0
+   Best Performing Category Electronics
+    Lowest Revenue Category      Beauty
+        Highest Sales Month     2023-05
+      Highest Monthly Sales       53150
+Lowest Complete Sales Month     2023-09
+       Lowest Monthly Sales       23620
+         Most Common Gender      Female
+      Most Common Age Group       46-55
+
+NOTE: January 2024 is excluded because only January 1 records are available.
+
+BUSINESS RECOMMENDATIONS
+
+1. Maintain sufficient inventory for Electronics.
+2. Review pricing, demand and promotions for Beauty.
+3. Study sales patterns in 2023-05 for future campaigns.
+4. Investigate lower sales during 2023-09.
+5. Study purchasing patterns of Female customers and the 46-55 age group.

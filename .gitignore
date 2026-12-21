@@ -1,0 +1,12 @@
+﻿.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+# Backup and temporary helper files
+DataAnalytics-L1-Task1-RetailSales/08_business_insights_backup.py
+DataAnalytics-L1-Task1-RetailSales/09_add_charts_gallery.py
+DataAnalytics-L1-Task1-RetailSales/10_fix_notebook.py
+DataAnalytics-L1-Task1-RetailSales/11_add_missing_analysis_cells.py
