@@ -1,0 +1,62 @@
+{% extends "analytics/base.html" %}
+
+{% block title %}Insights &amp; EDA{% endblock %}
+{% block page_title %}Business Insights &amp; EDA{% endblock %}
+{% block page_subtitle %}Descriptive statistics, correlation analysis, insights and recommendations{% endblock %}
+
+{% block content %}
+{% include "analytics/components/filter_bar.html" %}
+
+<div class="row g-0 gx-4">
+    <div class="col-xl-6">
+        <div class="card-panel">
+            <div class="card-head"><h2>Descriptive Statistics</h2></div>
+            <p class="card-desc">Mean, median, mode and standard deviation - the same four metrics as the original notebook analysis</p>
+            <div class="table-scroll" style="max-height:420px">
+                <table class="table-modern">
+                    <thead>
+                        <tr>
+                            <th>Column</th><th class="num">Mean</th><th class="num">Median</th>
+                            <th class="num">Mode</th><th class="num">Std Dev</th>
+                            <th class="num">Min</th><th class="num">Max</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stats-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card-panel">
+            <div class="card-head"><h2>Correlation Heatmap</h2></div>
+            <p class="card-desc">Pearson correlation between numeric variables (Age, Quantity, Price per Unit, Total Amount)</p>
+            <div id="heatmap"></div>
+            <div class="heatmap-legend">
+                <span>-1</span>
+                <div class="heatmap-legend-bar"></div>
+                <span>+1</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-6">
+        <div class="card-panel">
+            <div class="card-head"><h2>Business Insights</h2></div>
+            <p class="card-desc">Generated automatically from the filtered dataset - never hard-coded</p>
+            <div id="insights-list"></div>
+            <div class="note-box" id="insights-note" style="display:none"></div>
+        </div>
+
+        <div class="card-panel">
+            <div class="card-head"><h2>Business Recommendations</h2></div>
+            <p class="card-desc">Actionable next steps derived from the findings above</p>
+            <div id="recommendations"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+{% load static %}
+<script src="{% static 'js/filters.js' %}"></script>
+<script src="{% static 'js/insights.js' %}"></script>
+{% endblock %}

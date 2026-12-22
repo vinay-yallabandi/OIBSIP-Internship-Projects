@@ -1,0 +1,79 @@
+{% extends "analytics/base.html" %}
+
+{% block title %}Sales Analysis{% endblock %}
+{% block page_title %}Sales Analysis{% endblock %}
+{% block page_subtitle %}Monthly and quarterly sales trends, category performance over time{% endblock %}
+
+{% block content %}
+{% include "analytics/components/filter_bar.html" with show_export=1 %}
+
+<!-- KPI strip -->
+<div class="kpi-row" id="sales-kpi-row">
+    <div class="kpi-card" style="--kpi-color:#4f46e5; --kpi-soft:rgba(79,70,229,.12)">
+        <div class="kpi-label">Revenue (Selected Period)</div>
+        <div class="kpi-value" id="skpi-revenue">—</div>
+        <div class="kpi-foot" id="skpi-revenue-foot"></div>
+        <div class="kpi-icon"><i class="bi bi-cash-stack"></i></div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#0ea5e9; --kpi-soft:rgba(14,165,233,.12)">
+        <div class="kpi-label">Best Month</div>
+        <div class="kpi-value" id="skpi-best-month">—</div>
+        <div class="kpi-foot" id="skpi-best-month-foot"></div>
+        <div class="kpi-icon"><i class="bi bi-arrow-up-circle"></i></div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#f59e0b; --kpi-soft:rgba(245,158,11,.12)">
+        <div class="kpi-label">Best Quarter</div>
+        <div class="kpi-value" id="skpi-best-quarter">—</div>
+        <div class="kpi-foot" id="skpi-best-quarter-foot"></div>
+        <div class="kpi-icon"><i class="bi bi-award"></i></div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#10b981; --kpi-soft:rgba(16,185,129,.12)">
+        <div class="kpi-label">Avg Monthly Revenue</div>
+        <div class="kpi-value" id="skpi-avg-month">—</div>
+        <div class="kpi-foot" id="skpi-avg-month-foot"></div>
+        <div class="kpi-icon"><i class="bi bi-graph-up"></i></div>
+    </div>
+</div>
+
+<div class="card-panel">
+    <div class="card-head"><h2>Monthly Revenue Trend</h2></div>
+    <p class="card-desc">Total revenue and transaction count per month (dual axis)</p>
+    <div class="chart-box lg"><canvas id="chart-monthly-dual"></canvas></div>
+</div>
+
+<div class="row g-0 gx-4">
+    <div class="col-xl-8">
+        <div class="card-panel">
+            <div class="card-head"><h2>Monthly Revenue by Category</h2></div>
+            <p class="card-desc">Stacked monthly revenue split across product categories</p>
+            <div class="chart-box lg"><canvas id="chart-monthly-category"></canvas></div>
+        </div>
+    </div>
+    <div class="col-xl-4">
+        <div class="card-panel">
+            <div class="card-head"><h2>Quarterly Performance</h2></div>
+            <p class="card-desc">Revenue and transactions per quarter</p>
+            <div class="chart-box lg"><canvas id="chart-quarterly-dual"></canvas></div>
+        </div>
+    </div>
+</div>
+
+<div class="card-panel">
+    <div class="card-head"><h2>Monthly Sales Table</h2></div>
+    <p class="card-desc">Month-by-month figures computed from the dataset</p>
+    <div class="table-scroll">
+        <table class="table-modern">
+            <thead>
+                <tr><th>Month</th><th class="num">Revenue</th><th class="num">Transactions</th><th class="num">Avg / Transaction</th></tr>
+            </thead>
+            <tbody id="monthly-table-body"></tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+{% load static %}
+<script src="{% static 'js/filters.js' %}"></script>
+<script src="{% static 'js/sales.js' %}"></script>
+{% endblock %}

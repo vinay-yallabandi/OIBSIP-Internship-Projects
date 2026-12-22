@@ -1,0 +1,87 @@
+﻿{% extends "analytics/base.html" %}
+
+{% block title %}Data Explorer{% endblock %}
+{% block page_title %}Data Explorer{% endblock %}
+{% block page_subtitle %}Browse, search, sort and filter every transaction - with CSV export{% endblock %}
+
+{% block content %}
+<div class="filter-bar">
+    <div class="filter-group" style="flex:1; min-width:220px">
+        <label for="t-search">Search</label>
+        <input type="search" id="t-search" placeholder="Transaction ID, customer, gender, categoryâ€¦">
+    </div>
+    <div class="filter-group">
+        <label for="t-category">Category</label>
+        <select id="t-category"><option value="all" selected>All categories</option></select>
+    </div>
+    <div class="filter-group">
+        <label for="t-gender">Gender</label>
+        <select id="t-gender"><option value="all" selected>All</option></select>
+    </div>
+    <div class="filter-group">
+        <label for="t-start">From</label>
+        <input type="date" id="t-start">
+    </div>
+    <div class="filter-group">
+        <label for="t-end">To</label>
+        <input type="date" id="t-end">
+    </div>
+    <div class="filter-group">
+        <label for="t-min">Min amount</label>
+        <input type="number" id="t-min" placeholder="0">
+    </div>
+    <div class="filter-group">
+        <label for="t-max">Max amount</label>
+        <input type="number" id="t-max" placeholder="âˆž">
+    </div>
+    <button class="btn-primary-app" id="t-apply"><i class="bi bi-funnel"></i> Apply</button>
+    <button class="btn-ghost-app" id="t-reset"><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
+    <div class="filter-spacer"></div>
+
+</div>
+
+<div class="card-panel">
+    <div class="card-head">
+        <h2>Transactions</h2>
+        <span class="text-muted" style="font-size:.8rem" id="t-count">â€”</span>
+    </div>
+    <p class="card-desc">Click a column header to sort. Server-side pagination keeps the page fast.</p>
+    <div class="table-scroll">
+        <table class="table-modern" id="tx-table">
+            <thead>
+                <tr>
+                    <th class="sortable" data-sort="transaction_id">Txn ID</th>
+                    <th class="sortable" data-sort="date">Date</th>
+                    <th class="sortable" data-sort="customer_id">Customer</th>
+                    <th class="sortable" data-sort="gender">Gender</th>
+                    <th class="sortable" data-sort="age">Age</th>
+                    <th class="sortable" data-sort="product_category">Category</th>
+                    <th class="sortable num" data-sort="quantity">Qty</th>
+                    <th class="sortable num" data-sort="price_per_unit">Price / Unit</th>
+                    <th class="sortable num" data-sort="total_amount">Total</th>
+                </tr>
+            </thead>
+            <tbody id="tx-body"></tbody>
+        </table>
+    </div>
+
+    <div class="pagination-bar mt-3" id="t-pagination">
+        <button class="page-btn" id="t-prev"><i class="bi bi-chevron-left"></i></button>
+        <span id="t-page-info" style="font-size:.82rem; color:var(--text-muted)">Page â€”</span>
+        <button class="page-btn" id="t-next"><i class="bi bi-chevron-right"></i></button>
+        <div class="filter-spacer"></div>
+        <label style="font-size:.8rem; color:var(--text-muted)">Rows per page</label>
+        <select id="t-page-size" style="background:var(--bg); border:1px solid var(--border); color:var(--text); border-radius:7px; padding:6px 8px">
+            <option>10</option>
+            <option selected>25</option>
+            <option>50</option>
+            <option>100</option>
+        </select>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+{% load static %}
+<script src="{% static 'js/data_explorer.js' %}"></script>
+{% endblock %}

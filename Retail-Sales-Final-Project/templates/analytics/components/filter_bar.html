@@ -1,0 +1,33 @@
+﻿{% comment %}
+Reusable global filter bar (date range + category + gender + export).
+Include on any analytics page:  {% include "analytics/components/filter_bar.html" %}
+Companion JS: static/js/filters.js
+{% endcomment %}
+<div class="filter-bar" id="filter-bar">
+    <div class="filter-group">
+        <label for="f-start">From</label>
+        <input type="date" id="f-start">
+    </div>
+    <div class="filter-group">
+        <label for="f-end">To</label>
+        <input type="date" id="f-end">
+    </div>
+    <div class="filter-group">
+        <label for="f-category">Category</label>
+        <select id="f-category">
+            <option value="all" selected>All categories</option>
+        </select>
+    </div>
+    <div class="filter-group">
+        <label for="f-gender">Gender</label>
+        <select id="f-gender">
+            <option value="all" selected>All</option>
+        </select>
+    </div>
+    <button class="btn-primary-app" id="f-apply"><i class="bi bi-funnel"></i> Apply</button>
+    <button class="btn-ghost-app" id="f-reset"><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
+    <div class="filter-spacer"></div>
+    {% if show_export %}
+
+    {% endif %}
+</div>

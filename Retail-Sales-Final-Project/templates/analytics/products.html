@@ -1,0 +1,76 @@
+{% extends "analytics/base.html" %}
+
+{% block title %}Products{% endblock %}
+{% block page_title %}Product Category Performance{% endblock %}
+{% block page_subtitle %}Revenue, quantity and transaction analysis across the three product categories{% endblock %}
+
+{% block content %}
+{% include "analytics/components/filter_bar.html" with show_export=1 %}
+
+<div class="kpi-row">
+    <div class="kpi-card" style="--kpi-color:#4f46e5; --kpi-soft:rgba(79,70,229,.12)">
+        <div class="kpi-label">Top Category</div>
+        <div class="kpi-value" id="pkpi-top">—</div>
+        <div class="kpi-foot" id="pkpi-top-foot"></div>
+        <div class="kpi-icon"><i class="bi bi-trophy"></i></div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#0ea5e9; --kpi-soft:rgba(14,165,233,.12)">
+        <div class="kpi-label">Most Units Sold</div>
+        <div class="kpi-value" id="pkpi-qty">—</div>
+        <div class="kpi-foot" id="pkpi-qty-foot"></div>
+        <div class="kpi-icon"><i class="bi bi-box-seam"></i></div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#f59e0b; --kpi-soft:rgba(245,158,11,.12)">
+        <div class="kpi-label">Most Transactions</div>
+        <div class="kpi-value" id="pkpi-tx">—</div>
+        <div class="kpi-foot" id="pkpi-tx-foot"></div>
+        <div class="kpi-icon"><i class="bi bi-receipt"></i></div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#10b981; --kpi-soft:rgba(16,185,129,.12)">
+        <div class="kpi-label">Categories</div>
+        <div class="kpi-value" id="pkpi-count">—</div>
+        <div class="kpi-foot" id="pkpi-count-foot"></div>
+        <div class="kpi-icon"><i class="bi bi-tags"></i></div>
+    </div>
+</div>
+
+<div class="row g-0 gx-4">
+    <div class="col-xl-6">
+        <div class="card-panel">
+            <div class="card-head"><h2>Revenue by Category</h2></div>
+            <p class="card-desc">Total revenue per product category</p>
+            <div class="chart-box md"><canvas id="chart-cat-revenue"></canvas></div>
+        </div>
+    </div>
+    <div class="col-xl-6">
+        <div class="card-panel">
+            <div class="card-head"><h2>Quantity vs Transactions</h2></div>
+            <p class="card-desc">Units sold and order count per category</p>
+            <div class="chart-box md"><canvas id="chart-cat-qty"></canvas></div>
+        </div>
+    </div>
+</div>
+
+<div class="card-panel">
+    <div class="card-head"><h2>Category Performance Table</h2></div>
+    <p class="card-desc">Full comparison computed from the dataset</p>
+    <div class="table-scroll">
+        <table class="table-modern">
+            <thead>
+                <tr>
+                    <th>Category</th><th class="num">Revenue</th><th class="num">Share</th>
+                    <th class="num">Quantity</th><th class="num">Transactions</th>
+                    <th class="num">Avg Transaction</th><th class="num">Customers</th>
+                </tr>
+            </thead>
+            <tbody id="cat-table-body"></tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+{% load static %}
+<script src="{% static 'js/filters.js' %}"></script>
+<script src="{% static 'js/products.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends "analytics/base.html" %}
+
+{% block title %}Data Pipeline{% endblock %}
+{% block page_title %}Data Pipeline{% endblock %}
+{% block page_subtitle %}How the raw CSV becomes the dashboard - the complete end-to-end data flow{% endblock %}
+
+{% block content %}
+<div class="row g-0 gx-4">
+    <div class="col-xl-7">
+        <div class="card-panel">
+            <div class="card-head"><h2>End-to-End Data Flow</h2></div>
+            <p class="card-desc">From <code>retail_sales_dataset.csv</code> on disk to interactive charts in the browser</p>
+
+            <div class="flow-steps">
+                <div class="flow-step">
+                    <div class="flow-num">1</div>
+                    <div class="flow-body">
+                        <h3>CSV dataset (source of truth)</h3>
+                        <p>The original dataset is preserved untouched in <code>dataset/retail_sales_dataset.csv</code> - 1,000 transactions with 9 columns (Transaction ID, Date, Customer ID, Gender, Age, Product Category, Quantity, Price per Unit, Total Amount).</p>
+                        <code class="flow-code">dataset/retail_sales_dataset.csv</code>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-num">2</div>
+                    <div class="flow-body">
+                        <h3>Validation &amp; cleaning (Pandas)</h3>
+                        <p><code>data_loader.py</code> checks columns, missing values, duplicates, invalid dates, negative amounts and the business rule <em>Total&nbsp;=&nbsp;Quantity&nbsp;×&nbsp;Price</em>. <code>data_cleaner.py</code> then trims whitespace, parses dates, removes duplicates and derives Month / Quarter / Age&nbsp;Group columns.</p>
+                        <code class="flow-code">analytics/services/data_loader.py · analytics/services/data_cleaner.py</code>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-num">3</div>
+                    <div class="flow-body">
+                        <h3>Import into the database (Django ORM)</h3>
+                        <p>The <code>import_sales_data</code> management command loads the cleaned rows into the SQLite table <code>analytics_salestransaction</code> atomically and writes an audit record (Dataset Import Log).</p>
+                        <code class="flow-code">python manage.py import_sales_data</code>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-num">4</div>
+                    <div class="flow-body">
+                        <h3>Analytics engine (Pandas + NumPy)</h3>
+                        <p><code>data_service.py</code> reads the table back into a DataFrame, applies the user's date/category/gender filters, and the <code>analytics_engine.py</code> computes KPIs, monthly/quarterly series, category performance, demographics, descriptive statistics, the correlation matrix, insights and recommendations. Results are cached.</p>
+                        <code class="flow-code">analytics/services/data_service.py · analytics/services/analytics_engine.py</code>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-num">5</div>
+                    <div class="flow-body">
+                        <h3>REST-style JSON APIs (Django views)</h3>
+                        <p>Django views expose the aggregates as JSON endpoints (<code>/api/dashboard/</code>, <code>/api/transactions/</code>, <code>/api/export/csv/</code> and more). The backend owns all calculations - the frontend never does maths on business data.</p>
+                        <code class="flow-code">analytics/api_views.py · analytics/urls.py</code>
+                    </div>
+                </div>
+
+                <div class="flow-step">
+                    <div class="flow-num">6</div>
+                    <div class="flow-body">
+                        <h3>Dashboard visualisation (JavaScript + Chart.js)</h3>
+                        <p>The frontend <code>fetch()</code>es the APIs and renders KPI cards, Chart.js charts, the correlation heatmap and the interactive data table. Filters re-fetch fresh aggregates; the CSV button downloads the filtered report.</p>
+                        <code class="flow-code">static/js/*.js · templates/analytics/*.html</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-5">
+        <div class="card-panel">
+            <div class="card-head"><h2>Data Quality Report</h2></div>
+            <p class="card-desc">Live validation of <code>dataset/retail_sales_dataset.csv</code> (runs on page load)</p>
+            <div id="quality-report"><div class="loading-overlay">Validating dataset…</div></div>
+        </div>
+
+        <div class="card-panel">
+            <div class="card-head"><h2>Analysis Parity Check</h2></div>
+            <p class="card-desc">Re-run any time to prove the dashboard still matches the original notebook results</p>
+            <p style="font-size:.85rem; color:var(--text-muted); line-height:1.6">
+                The command <code>python manage.py verify_analysis</code> compares every KPI, monthly total,
+                category figure, statistic and correlation in the database against the values published in
+                your original notebook (<em>retail_sales_analysis.html</em>). All values must match exactly -
+                nothing on this dashboard is invented.
+            </p>
+        </div>
+
+        <div class="card-panel">
+            <div class="card-head"><h2>Last Import</h2></div>
+            <div id="last-import">
+                {% if latest_import %}
+                <div class="qcheck-row"><span>File</span><strong>{{ latest_import.file_name }}</strong></div>
+                <div class="qcheck-row"><span>Imported at</span><strong>{{ latest_import.imported_at }}</strong></div>
+                <div class="qcheck-row"><span>Rows read</span><strong>{{ latest_import.rows_read }}</strong></div>
+                <div class="qcheck-row"><span>Rows loaded</span><strong>{{ latest_import.rows_loaded }}</strong></div>
+                <div class="qcheck-row"><span>Rows rejected</span><strong>{{ latest_import.rows_rejected }}</strong></div>
+                {% else %}
+                <div class="note-box">No import log found yet.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+{% load static %}
+<script src="{% static 'js/data_pipeline.js' %}"></script>
+{% endblock %}

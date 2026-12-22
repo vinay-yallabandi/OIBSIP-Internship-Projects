@@ -1,0 +1,99 @@
+{% extends "analytics/base.html" %}
+
+{% block title %}Customers{% endblock %}
+{% block page_title %}Customer Demographics{% endblock %}
+{% block page_subtitle %}Gender analysis and age-group segmentation from transaction data{% endblock %}
+
+{% block content %}
+{% include "analytics/components/filter_bar.html" with show_export=1 %}
+
+<div class="kpi-row" id="cust-kpi-row">
+    <div class="kpi-card" style="--kpi-color:#ec4899; --kpi-soft:rgba(236,72,153,.12)">
+        <div class="kpi-label">Female Share</div>
+        <div class="kpi-value" id="ckpi-female">—</div>
+        <div class="kpi-foot" id="ckpi-female-foot"></div>
+        <div class="kpi-icon"><i class="bi bi-person-heart"></i></div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#3b82f6; --kpi-soft:rgba(59,130,246,.12)">
+        <div class="kpi-label">Male Share</div>
+        <div class="kpi-value" id="ckpi-male">—</div>
+        <div class="kpi-foot" id="ckpi-male-foot"></div>
+        <div class="kpi-icon"><i class="bi bi-person"></i></div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#8b5cf6; --kpi-soft:rgba(139,92,246,.12)">
+        <div class="kpi-label">Largest Age Group</div>
+        <div class="kpi-value" id="ckpi-top-age">—</div>
+        <div class="kpi-foot" id="ckpi-top-age-foot"></div>
+        <div class="kpi-icon"><i class="bi bi-people-fill"></i></div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#10b981; --kpi-soft:rgba(16,185,129,.12)">
+        <div class="kpi-label">Avg Customer Spend</div>
+        <div class="kpi-value" id="ckpi-avg-spend">—</div>
+        <div class="kpi-foot" id="ckpi-avg-spend-foot"></div>
+        <div class="kpi-icon"><i class="bi bi-wallet2"></i></div>
+    </div>
+</div>
+
+<div class="row g-0 gx-4">
+    <div class="col-xl-4 col-md-6">
+        <div class="card-panel">
+            <div class="card-head"><h2>Gender Distribution</h2></div>
+            <p class="card-desc">Share of transactions by gender</p>
+            <div class="chart-box md"><canvas id="chart-gender-split"></canvas></div>
+        </div>
+    </div>
+    <div class="col-xl-4 col-md-6">
+        <div class="card-panel">
+            <div class="card-head"><h2>Revenue by Gender</h2></div>
+            <p class="card-desc">Total revenue generated per gender</p>
+            <div class="chart-box md"><canvas id="chart-gender-revenue"></canvas></div>
+        </div>
+    </div>
+    <div class="col-xl-4 col-md-12">
+        <div class="card-panel">
+            <div class="card-head"><h2>Age Group Mix</h2></div>
+            <p class="card-desc">Customers per age group, split by gender</p>
+            <div class="chart-box md"><canvas id="chart-age-gender"></canvas></div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-0 gx-4">
+    <div class="col-xl-6">
+        <div class="card-panel">
+            <div class="card-head"><h2>Revenue &amp; Spend by Age Group</h2></div>
+            <p class="card-desc">Total revenue (bar) and average spend per transaction (line)</p>
+            <div class="chart-box md"><canvas id="chart-age-revenue"></canvas></div>
+        </div>
+    </div>
+    <div class="col-xl-6">
+        <div class="card-panel">
+            <div class="card-head"><h2>Category Preference by Gender</h2></div>
+            <p class="card-desc">Revenue per category, stacked by gender</p>
+            <div class="chart-box md"><canvas id="chart-gender-category"></canvas></div>
+        </div>
+    </div>
+</div>
+
+<div class="card-panel">
+    <div class="card-head"><h2>Age Group Summary</h2></div>
+    <p class="card-desc">Segment-level figures computed from the dataset</p>
+    <div class="table-scroll">
+        <table class="table-modern">
+            <thead>
+                <tr>
+                    <th>Age Group</th><th class="num">Customers</th><th class="num">Transactions</th>
+                    <th class="num">Revenue</th><th class="num">Avg Spend</th>
+                </tr>
+            </thead>
+            <tbody id="age-table-body"></tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+{% load static %}
+<script src="{% static 'js/filters.js' %}"></script>
+<script src="{% static 'js/customers.js' %}"></script>
+{% endblock %}
