@@ -1,0 +1,15 @@
+HOUSE PRICE LINEAR REGRESSION MODEL REPORT
+=======================================================
+Training Records: 1168
+Testing Records: 292
+Encoded Features: 78
+MSE: 1124723724.92
+RMSE: 33536.90
+R2 Score: 0.8534
+
+Model: Linear Regression
+Train-Test Split: 80/20
+Encoding: One-Hot Encoding
+
+Generated Predictions, Charts, Coefficient Report
+and Saved Model Successfully.
