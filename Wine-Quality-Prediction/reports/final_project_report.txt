@@ -1,0 +1,61 @@
+WINE QUALITY PREDICTION - FINAL PROJECT REPORT
+=======================================================
+
+1. PROJECT OVERVIEW
+Project: Wine Quality Prediction
+Objective: Predict wine quality using Machine Learning.
+Dataset: UCI Wine Quality Red and White Wine datasets.
+
+2. DATASET INFORMATION
+Original Records: 6497
+Duplicates Removed: 1177
+Cleaned Records: 5320
+Total Columns: 13
+Missing Values: 0
+Remaining Duplicate Rows: 0
+
+3. DATA PREPROCESSING
+Combined Red and White Wine datasets.
+Added wine_type feature.
+Removed duplicate records.
+Used StandardScaler for numerical features.
+Used OneHotEncoder for categorical features.
+Used stratified 80/20 train-test split.
+
+4. MACHINE LEARNING MODELS
+Random Forest Classifier
+SGD Classifier
+Support Vector Classifier (SVC)
+
+Training Records: 4256
+Testing Records: 1064
+
+5. MODEL PERFORMANCE
+         model  accuracy  balanced_accuracy  macro_precision  macro_recall  macro_f1  weighted_f1
+           SVC    0.4248             0.3682           0.2716        0.3682    0.2755       0.4371
+ Random Forest    0.5705             0.2494           0.4581        0.2494    0.2603       0.5419
+SGD Classifier    0.4389             0.2808           0.2749        0.2808    0.2542       0.4607
+
+Best Model by Macro F1: SVC
+Best Macro F1: 0.2755
+Best Model by Accuracy: Random Forest
+Best Accuracy: 0.5705
+
+6. SAMPLE PREDICTION TESTING
+Sample Records Tested: 10
+Random Forest: 6/10 correct predictions
+SGD Classifier: 4/10 correct predictions
+SVC: 5/10 correct predictions
+
+7. IMPORTANT LIMITATIONS
+The quality classes are imbalanced.
+Quality 9 has only 5 records in the cleaned dataset.
+Only one Quality 9 record was present in the test set.
+Therefore, rare-class predictions require caution.
+
+8. PROJECT CONCLUSION
+SVC achieved the highest Macro F1 score.
+Random Forest achieved the highest overall accuracy.
+The three models were trained, evaluated and saved.
+
+PROJECT REPORT GENERATED SUCCESSFULLY
