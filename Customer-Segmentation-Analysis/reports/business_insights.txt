@@ -1,0 +1,23 @@
+CUSTOMER SEGMENTATION - BUSINESS INSIGHTS
+=======================================================
+
+Total customers analyzed: 4338
+Number of clusters: 2
+
+SEGMENT: Low-Engagement Customers
+Customers: 2671
+Customer share: 61.57%
+Average Recency: 134.12 days
+Average Frequency: 1.67
+Average Monetary: 495.43
+Recommendation: Use re-engagement campaigns, product recommendations and targeted discounts.
+-------------------------------------------------------
+
+SEGMENT: High-Value Active Customers
+Customers: 1667
+Customer share: 38.43%
+Average Recency: 25.91 days
+Average Frequency: 8.44
+Average Monetary: 4537.44
+Recommendation: Offer loyalty rewards, VIP benefits and personalized offers.
+-------------------------------------------------------

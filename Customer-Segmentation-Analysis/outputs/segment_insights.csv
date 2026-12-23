@@ -1,0 +1,3 @@
+﻿Segment,CustomerCount,AvgRecency,AvgFrequency,AvgMonetary,MedianMonetary,CustomerSharePct,SegmentName,Recommendation
+0,2671,134.12,1.67,495.43,362.95,61.57,Low-Engagement Customers,"Use re-engagement campaigns, product recommendations and targeted discounts."
+1,1667,25.91,8.44,4537.44,2059.45,38.43,High-Value Active Customers,"Offer loyalty rewards, VIP benefits and personalized offers."
