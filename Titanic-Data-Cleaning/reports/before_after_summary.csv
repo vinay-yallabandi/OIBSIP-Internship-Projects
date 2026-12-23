@@ -1,0 +1,8 @@
+Metric,Before Cleaning,After Cleaning
+Total Rows,891,891
+Total Columns,12,12
+Missing Values,866,0
+Duplicate Rows,0,0
+Missing Age,177,0
+Missing Cabin,687,0
+Missing Embarked,2,0

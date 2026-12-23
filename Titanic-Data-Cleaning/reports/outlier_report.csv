@@ -1,0 +1,5 @@
+Column,Q1,Q3,IQR,Lower_Bound,Upper_Bound,Outlier_Count,Outlier_Percentage
+Age,21.5,36.0,14.5,-0.25,57.75,33,3.7
+Fare,7.9104,31.0,23.0896,-26.724,65.6344,116,13.02
+SibSp,0.0,1.0,1.0,-1.5,2.5,46,5.16
+Parch,0.0,0.0,0.0,0.0,0.0,213,23.91
