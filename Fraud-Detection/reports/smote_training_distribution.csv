@@ -1,0 +1,4 @@
+Dataset,Total_Records,Normal_Transactions,Fraud_Transactions,Fraud_Percentage
+Original Training,226980,226602,378,0.1665
+Training After SMOTE,453204,226602,226602,50.0
+Original Testing,56746,56651,95,0.1674

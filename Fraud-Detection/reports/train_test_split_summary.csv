@@ -1,0 +1,4 @@
+Dataset,Total_Records,Normal_Transactions,Fraud_Transactions,Fraud_Percentage
+Complete,283726,283253,473,0.1667
+Training,226980,226602,378,0.1665
+Testing,56746,56651,95,0.1674

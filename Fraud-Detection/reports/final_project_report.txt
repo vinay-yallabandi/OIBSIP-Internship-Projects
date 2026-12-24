@@ -1,0 +1,92 @@
+CREDIT CARD FRAUD DETECTION - FINAL PROJECT REPORT
+=================================================================
+
+1. PROJECT OVERVIEW
+Objective: Detect fraudulent credit card transactions using Machine Learning.
+Algorithms: Logistic Regression, Decision Tree, Random Forest and XGBoost.
+
+2. DATASET INFORMATION
+Cleaned transactions: 283726
+Total features including target: 31
+Normal transactions: 283253
+Fraud transactions: 473
+Missing values: 0
+Duplicate records: 0
+
+3. DATA PREPROCESSING
+Removed 1,081 duplicate transactions.
+Verified that the cleaned dataset has no missing values.
+Used stratified 80:20 train-test split.
+Applied SMOTE only to training data for Logistic Regression.
+Used class weights for Decision Tree and Random Forest.
+Used scale_pos_weight for XGBoost.
+
+4. TRAIN-TEST SPLIT
+ Dataset  Total_Records  Normal_Transactions  Fraud_Transactions  Fraud_Percentage
+Complete         283726               283253                 473            0.1667
+Training         226980               226602                 378            0.1665
+ Testing          56746                56651                  95            0.1674
+
+5. SMOTE RESULTS
+             Dataset  Total_Records  Normal_Transactions  Fraud_Transactions  Fraud_Percentage
+   Original Training         226980               226602                 378            0.1665
+Training After SMOTE         453204               226602              226602           50.0000
+    Original Testing          56746                56651                  95            0.1674
+
+6. MODEL PERFORMANCE COMPARISON
+                     model  accuracy  balanced_accuracy  precision  recall  f1_score  roc_auc  pr_auc
+Random Forest Class Weight    0.9995             0.8631     0.9583  0.7263    0.8263   0.9389  0.8105
+      XGBoost Scale Weight    0.9991             0.8997     0.6909  0.8000    0.7415   0.9762  0.8081
+ Logistic Regression SMOTE    0.9737             0.9238     0.0530  0.8737    0.1000   0.9626  0.6750
+Decision Tree Class Weight    0.9915             0.8959     0.1405  0.8000    0.2390   0.9074  0.4925
+
+7. CONFUSION MATRIX RESULTS
+
+Random Forest
+True Positives: 69
+False Negatives: 26
+False Positives: 3
+True Negatives: 56648
+
+XGBoost
+True Positives: 76
+False Negatives: 19
+False Positives: 34
+True Negatives: 56617
+
+Logistic Regression
+True Positives: 83
+False Negatives: 12
+False Positives: 1482
+True Negatives: 55169
+
+Decision Tree
+True Positives: 76
+False Negatives: 19
+False Positives: 465
+True Negatives: 56186
+
+8. SAMPLE PREDICTION TESTING
+Random_Forest: 8/10 correct predictions
+XGBoost: 9/10 correct predictions
+Logistic_Regression: 9/10 correct predictions
+Decision_Tree: 9/10 correct predictions
+
+9. MODEL ANALYSIS
+Highest PR-AUC: Random Forest Class Weight (0.8105)
+Highest Recall: Logistic Regression SMOTE (0.8737)
+Random Forest achieved the highest PR-AUC and F1-score.
+XGBoost achieved higher fraud recall than Random Forest.
+
+10. PROJECT LIMITATIONS
+Fraud transactions represent a very small proportion of the dataset.
+Model performance depends on the selected classification threshold.
+Sample predictions are illustrative and are not a replacement for full test evaluation.
+
+11. CONCLUSION
+Four Machine Learning models were trained and evaluated.
+SMOTE and class weighting were used to address class imbalance.
+Random Forest performed best by PR-AUC and F1-score in this evaluation.
+XGBoost provided higher recall and detected more fraud cases.
+
+PROJECT REPORT GENERATED SUCCESSFULLY
