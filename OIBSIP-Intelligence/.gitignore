@@ -1,0 +1,15 @@
+﻿__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.log
+*.bak
+*.backup
+*.joblib.bak
+.DS_Store
+Thumbs.db
+
+OIBSIP-Internship-Projects-Backup/
